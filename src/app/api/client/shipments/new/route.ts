@@ -41,8 +41,8 @@ export async function POST(request: Request) {
         const parseResult = clientShipmentSchema.safeParse(body);
 
         if (!parseResult.success) {
-            console.error("Client shipment: Validation error:", parseResult.error.errors);
-            return NextResponse.json({ error: "Invalid request body", details: parseResult.error.errors }, { status: 400 });
+            console.error("Client shipment: Validation error:", parseResult.error.issues);
+            return NextResponse.json({ error: "Invalid request body", details: parseResult.error.issues }, { status: 400 });
         }
         const validData = parseResult.data;
         console.log("Client shipment: Validated data received:", { ...validData, devices: `${validData.devices.length} devices` });
